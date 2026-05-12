@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Task Dashboard 🚀</h1>
+
+    <form method="POST">
+
+        <input type="text"
+               name="title"
+               placeholder="Enter New Task"
+               required>
+
+        <button type="submit">
+            Add
+        </button>
+
+    </form>
+
+    {% for task in tasks %}
+
+    <div class="task">
+
+        <div>
+
+            {% if task.completed %}
+
+                <strike>{{ task.title }}</strike>
+
+            {% else %}
+
+                {{ task.title }}
+
+            {% endif %}
+
+        </div>
+
+        <div class="task-links">
+
+            <a href="/complete/{{ task.id }}">
+                Complete
+            </a>
+
+            <a href="/delete/{{ task.id }}">
+                Delete
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
